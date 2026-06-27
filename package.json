@@ -1,0 +1,22 @@
+{
+  "name": "calco",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Convierte cualquier página web en un menú de texto plano. Sin API, sin MCP, con Chrome real.",
+  "main": "motor/web.mjs",
+  "scripts": {
+    "calco": "node motor/web.mjs"
+  },
+  "bin": {
+    "calco": "./motor/web.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1.61.1",
+    "playwright-core": "^1.61.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": ["scraping", "web-automation", "playwright", "cli", "browser"],
+  "license": "MIT"
+}

@@ -1,0 +1,15 @@
+node_modules/
+
+# Perfiles de Chrome (contienen cookies y sesiones de login)
+.profile*/
+.chrome-*/
+.sesiones/
+
+# Salidas locales
+out/
+*.log
+*.png
+*.jpg
+
+# Playbooks grabados (son personales de cada usuario)
+playbooks/
