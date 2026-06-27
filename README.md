@@ -47,11 +47,11 @@ Usa **Chrome real del sistema** (no Chromium), lo que lo hace indistinguible de 
 
 ## Requisitos
 
-- **macOS** con **Google Chrome** instalado (la ruta hardcodeada es `/Applications/Google Chrome.app`)
+- **Google Chrome** instalado (macOS, Linux o Windows)
 - **Node.js 18+**
-- `npm install` para instalar Playwright (solo la librería, no descarga Chromium — usa el Chrome del sistema)
+- `npm install` (instala Playwright, pero usa el Chrome del sistema — no descarga Chromium)
 
-> **Linux/Windows:** cambia la constante `CHROME` en `motor/sesiones.mjs` a la ruta de Chrome en tu sistema.
+Calco detecta Chrome automáticamente según tu sistema operativo. Si lo tienes en una ruta no estándar, edita `chromePath()` en `motor/sesiones.mjs`.
 
 ---
 
@@ -348,19 +348,14 @@ rm -rf node_modules package-lock.json
 PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install playwright@1.61.1
 ```
 
-### Chrome no abre (macOS)
+### Chrome no abre
 
-Verifica que Chrome esté en `/Applications/Google Chrome.app`. Si lo tienes en otro lado, cambia la constante `CHROME` en `motor/sesiones.mjs`.
-
-### La sesión no arranca (Linux/Windows)
-
-Cambia la constante `CHROME` en `motor/sesiones.mjs` a la ruta de Chrome en tu sistema:
+Calco busca Chrome en las rutas estándar de cada sistema. Si lo tienes instalado en un lugar no estándar, edita la función `chromePath()` en `motor/sesiones.mjs` y devuelve la ruta correcta:
 
 ```javascript
-// Linux
-const CHROME = '/usr/bin/google-chrome';
-// Windows
-const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+function chromePath() {
+  return '/tu/ruta/a/chrome';  // reemplaza con tu ruta
+}
 ```
 
 ---
